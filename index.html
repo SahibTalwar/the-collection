@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE COLLECTION - Fashion Store</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #fff9f5;
+    color: #28223b;
+}
+
+/* NAVBAR */
+header {
+    background: linear-gradient(90deg,#ff7eb3,#ff758c,#ffc371);
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: white;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    margin: 10px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* HERO */
+.hero {
+    min-height: 570px;
+    background:
+    linear-gradient(90deg,rgba(40,15,45,.65),transparent),
+    url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,7vw,75px);
+    line-height: 1.1;
+    font-weight: 900;
+}
+
+.hero p {
+    margin: 25px 0;
+    font-size: 19px;
+    letter-spacing: 2px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg,#ff5f9e,#ff9a44);
+    color: white;
+    padding: 16px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #ff9a4480;
+}
+
+/* SECTIONS */
+section {
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.heading {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #ec5594;
+    letter-spacing: 3px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 40px;
+}
+
+/* CATEGORY */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.category {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #00000012;
+}
+
+.category img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
+}
+
+.category:hover img {
+    transform: scale(1.08);
+}
+
+.category h3 {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    color: white;
+    background: #21152b99;
+    padding: 15px;
+    letter-spacing: 2px;
+}
+
+/* PRODUCTS */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 28px;
+}
+
+.product {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    padding-bottom: 25px;
+    box-shadow: 0 8px 30px #e9a4b72b;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-8px);
+}
+
+.product img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+}
+
+.product h3 {
+    margin: 17px 5px 10px;
+}
+
+.price {
+    color: #ef5795;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product button {
+    background: #ec5594;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #bd3675;
+}
+
+/* COLOUR BANNER */
+.offer {
+    background: linear-gradient(120deg,#ff72a7,#a66cff,#62c9e8);
+    padding: 75px 20px;
+    color: white;
+    text-align: center;
+}
+
+.offer h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+/* FEATURES */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 20px;
+}
+
+.feature {
+    padding: 30px 15px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #0000000d;
+}
+
+.feature h3 {
+    color: #ed5798;
+    margin: 12px;
+}
+
+.feature span {
+    font-size: 35px;
+}
+
+/* FOOTER */
+footer {
+    background: #29203b;
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+footer h2 {
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    margin: 10px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        font-size: 12px;
+        margin: 5px;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">THE COLLECTION ✨</div>
+    <nav>
+        <a href="#">HOME</a>
+        <a href="#categories">COLLECTIONS</a>
+        <a href="#shop">SHOP</a>
+        <a href="#contact">CONTACT</a>
+        <a href="#shop">🛍️ CART</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>FASHION<br>MEETS YOU.</h1>
+        <p>BE BOLD. BE BEAUTIFUL. BE YOURSELF.</p>
+        <a href="#shop" class="btn">SHOP NOW →</a>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories">
+    <h2 class="heading">EXPLORE YOUR STYLE</h2>
+    <p class="subtitle">Find your perfect look from our latest collections.</p>
+
+    <div class="categories">
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600">
+            <h3>MEN'S WEAR</h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600">
+            <h3>WOMEN'S WEAR</h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600">
+            <h3>STREET STYLE</h3>
+        </div>
+
+        <div class="category">
+            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600">
+            <h3>NEW TRENDS</h3>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="shop" style="background:#fff0f5">
+    <h2 class="heading">TRENDING COLLECTION</h2>
+    <p class="subtitle">Your wardrobe deserves something special ❤️</p>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600">
+            <h3>Classic White Tee</h3>
+            <p class="price">₹799</p>
+            <button onclick="addToCart('Classic White Tee')">ADD TO CART</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=600">
+            <h3>Premium Denim</h3>
+            <p class="price">₹1,499</p>
+            <button onclick="addToCart('Premium Denim')">ADD TO CART</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600">
+            <h3>Luxury Jacket</h3>
+            <p class="price">₹2,499</p>
+            <button onclick="addToCart('Luxury Jacket')">ADD TO CART</button>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31985?w=600">
+            <h3>Fashion Outfit</h3>
+            <p class="price">₹1,899</p>
+            <button onclick="addToCart('Fashion Outfit')">ADD TO CART</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- OFFER -->
+<div class="offer">
+    <h2>✨ STYLE THAT SPEAKS ✨</h2>
+    <p>Discover the latest fashion. Express your personality.</p>
+    <br>
+    <a href="#shop" class="btn" style="background:white;color:#bd478e">
+        EXPLORE NOW
+    </a>
+</div>
+
+<!-- FEATURES -->
+<section>
+    <h2 class="heading">WHY THE COLLECTION?</h2>
+
+    <div class="features">
+        <div class="feature">
+            <span>🚚</span>
+            <h3>Fast Delivery</h3>
+            <p>Convenient delivery service.</p>
+        </div>
+
+        <div class="feature">
+            <span>💎</span>
+            <h3>Premium Style</h3>
+            <p>Fashion for every occasion.</p>
+        </div>
+
+        <div class="feature">
+            <span>❤️</span>
+            <h3>Made With Love</h3>
+            <p>Style that makes you feel special.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+    <h2>THE COLLECTION ✨</h2>
+    <p>Be Different. Be Stylish. Be Yourself.</p>
+    <p>Instagram | Facebook | Contact Us</p>
+    <p>© 2026 THE COLLECTION. All Rights Reserved.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function addToCart(product) {
+    cart.push(product);
+    alert(product + " added to your cart! 🛍️");
+}
+</script>
+
+</body>
+</html>
